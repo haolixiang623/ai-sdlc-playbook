@@ -1,4 +1,8 @@
-# CI 硬门禁示例（2026-12-15 ontology-base 实跑验证版）
+# CI 硬门禁示例（2026-12-15 ontology-base 部分实跑，逐 job 标注如下，勿整体称「验证版」）
+# 实跑绿过：evals / gitleaks / dependency-allowlist。
+# 从未绿过：semgrep——ontology-base 首跑扫出 70 项 blocking，逐项分诊中（T-147）；
+#   本模板 semgrep 仍为一步 `semgrep ci` 全量阻断，不预先降门槛（教训见
+#   discussions/2026-12-15-semgrep-gate-lesson.md）。
 # 教训：Action 必须固定完整 SHA（可变 tag 会被 Semgrep 自家规则拦）；
 # gitleaks PR 扫描需要 pull-requests: read，缺了直接 403。
 name: ci-gates

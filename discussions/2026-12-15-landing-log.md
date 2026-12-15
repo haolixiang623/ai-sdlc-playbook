@@ -19,5 +19,5 @@
 
 ## 验证过的模板更新
 
-- CI 门禁 workflow 模板已更新：Action 固定 SHA、permissions 含 pull-requests: read。
+- CI 门禁 workflow 模板已更新：Action 固定 SHA、permissions 含 pull-requests: read。（2026-12-15 晚补正：此条只证明模板按实跑教训修正过，不证明四 job 全绿——semgrep 步从未绿过，70 项 blocking 分诊中，见 `2026-12-15-semgrep-gate-lesson.md`。）
 - 任务卡模板验证有效：allowed_paths + verify_commands + Acceptance Criteria 三件套，agent 执行零越界。
