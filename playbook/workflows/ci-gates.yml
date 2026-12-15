@@ -1,0 +1,27 @@
+# CI 硬门禁示例：服务端复跑与本地相同的检查，不过不能合
+# 按项目语言替换命令；原则不变：构建/类型/lint/单测/SAST/密钥/依赖/评测
+name: ci-gates
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  gates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: echo "replace with build command"
+      - name: Typecheck & Lint
+        run: echo "replace with typecheck/lint command"
+      - name: Unit tests
+        run: echo "replace with test command"
+      - name: Secret scan
+        run: echo "replace with gitleaks/trufflehog"
+      - name: SAST
+        run: echo "replace with semgrep/codeql"
+      - name: Dependency allowlist
+        run: echo "fail if new dependency not in allowlist"
+      - name: Eval gate
+        run: echo "run evals, fail if core metric below threshold"
