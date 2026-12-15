@@ -49,6 +49,7 @@ repo/
 ### 模板（复制到目标仓库改）
 
 - [AGENTS.md 模板](templates/AGENTS.md) ✅ 任务卡三件套同批验证，agent 执行零越界
+- [结构化需求单模板](templates/requirement-sheet.md) ⬜ 需求阶段本体消歧五步（收话术→抽实体→定关系→情形矩阵→验消歧），产物四件套+验收引用；未验证待试跑，依据 [discussions/2026-12-16-requirement-ontology.md](../discussions/2026-12-16-requirement-ontology.md)
 - [规格模板](templates/spec.md)
 - [任务卡模板](templates/task-card.md) ✅ allowed_paths + verify_commands + Acceptance Criteria
 - [Constitution 模板](templates/constitution.md) ⬜ 不可违背的原则：原则/为什么/怎么验/例外四件套
