@@ -34,11 +34,23 @@ repo/
 - **软门禁**（警告+人判）：覆盖率变化、PR 体积、AI 审查意见。
 - **度量三数**（每周）：审查耗时、返工率、缺陷逃逸率。不看生成行数与自报提速。
 
-## 模板
+## 模板与指南
 
-- [AGENTS.md 模板](templates/AGENTS.md)
+验证状态标注：✅ 已在 ontology-base 实跑/合并；🟡 本地已验证、未合入或真实数据未验证；⬜ 未验证，落地后回填。各文件内有详细口径。
+
+### 模板（复制到目标仓库改）
+
+- [AGENTS.md 模板](templates/AGENTS.md) ✅ 任务卡三件套同批验证，agent 执行零越界
 - [规格模板](templates/spec.md)
-- [任务卡模板](templates/task-card.md)
-- [CI 门禁 workflow 示例](workflows/ci-gates.yml)
+- [任务卡模板](templates/task-card.md) ✅ allowed_paths + verify_commands + Acceptance Criteria
+- [Constitution 模板](templates/constitution.md) ⬜ 不可违背的原则：原则/为什么/怎么验/例外四件套
+- [ADR 模板](templates/adr.md) ⬜ 架构决策记录：备选方案、后果、复审触发
+- [度量周报模板](templates/metrics-weekly-report.md) 🟡 三数口径 fixture 验算通过，真实基线待导出
+
+### 指南与清单
+
+- [评测集设计指南](eval-design-guide.md) 🟡 情形覆盖、误放行优先、防假绿；30 条已合并，60 条本地实跑
+- [AI 一审检查清单](ai-review-checklist.md) ⬜ 越界/规格/测试真伪/安全，含审查 agent 提示词骨架
+- [CI 门禁 workflow 示例](workflows/ci-gates.yml) ✅ Action 固定 SHA、gitleaks 权限已实跑修正
 - [落地节奏与检查清单](rollout-checklist.md)
 - [政务/企业强约束护栏](guardrails.md)
