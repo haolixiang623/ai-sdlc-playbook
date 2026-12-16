@@ -60,6 +60,6 @@ repo/
 
 - [评测集设计指南](eval-design-guide.md) 🟡 情形覆盖、误放行优先、防假绿；30 条已合并，60 条本地实跑
 - [AI 一审检查清单](ai-review-checklist.md) ⬜ 越界/规格/测试真伪/安全，含审查 agent 提示词骨架
-- [CI 门禁 workflow 示例](workflows/ci-gates.yml) 🟡 部分实跑：evals/gitleaks/dependency-allowlist 已绿，Action 固定 SHA、gitleaks 权限已实跑修正；semgrep 步从未绿过（70 项 blocking 分诊中，T-147），见 `discussions/2026-12-15-semgrep-gate-lesson.md`
+- [CI 门禁 workflow 示例](workflows/ci-gates.yml) ✅ 已实跑：evals/gitleaks/dependency-allowlist/semgrep 四项均已绿（semgrep 70 项逐项分诊后 PR #23 合并前 6/6 checks 全绿；合并后 main 全绿待核），Action 固定 SHA、gitleaks 权限已实跑修正，见 `discussions/2026-12-15-semgrep-gate-lesson.md`
 - [落地节奏与检查清单](rollout-checklist.md)
 - [政务/企业强约束护栏](guardrails.md)
