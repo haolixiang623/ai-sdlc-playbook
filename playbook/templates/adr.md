@@ -8,7 +8,8 @@
 
 - 状态：提议 / 已接受 / 已否决 / 已被 ADR-YYYY-NNN 替代
 - 日期：<YYYY-MM-DD>
-- 决策者：<实名；agent 起草时注明起草 agent，批准人必须是人>
+- 决策者：<实名；agent 起草时注明起草 agent>
+- 批准人：<实名，必须是人>；批准日期：<YYYY-MM-DD>
 - 追溯：REQ-YYYY-NNN / 任务卡 T-xxx / PR #<编号>（无则删此行）
 
 ## 背景

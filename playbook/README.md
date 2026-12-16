@@ -11,6 +11,7 @@ repo/
 ├── AGENTS.md            # 200 行内地图：怎么构建、怎么测、边界在哪
 ├── docs/
 │   ├── constitution.md  # 不可违背的原则
+│   ├── requirements/    # 结构化需求单：五步产物（功能性变更）
 │   ├── specs/           # 每功能一份规格：行为+验收+非目标
 │   └── decisions/       # ADR，一条一文件
 ├── tasks/               # 任务卡：目标、allowed_paths、验收命令
@@ -22,9 +23,9 @@ repo/
 
 ### 流水线层（一个任务怎么走完）
 
-1. **立项**：人写规格（做什么/不做什么/怎么算对），拆任务卡，带 `allowed_paths` 与验收命令。
+1. **立项**：功能性需求变更先走需求五步（收话术→抽实体→定关系→列情形矩阵→验消歧）产结构化需求单，数据配置类变更不走五步；再写规格（做什么/不做什么/怎么算对），拆任务卡，带 `allowed_paths` 与验收命令。
 2. **执行**：agent 在独立 worktree/分支，只改允许路径；先跑评测基线，再改代码。
-3. **自检**：跑通任务卡验收命令并贴结果才算交付。测试文件不在 allowed_paths 内，防改测试凑绿。
+3. **自检**：跑通任务卡验收命令并贴结果才算交付；验收含「沉淀物」一项（C-11：门禁/模板/规矩链接或明确声明一次性）。测试文件不在 allowed_paths 内，防改测试凑绿。
 4. **审查**：AI 一审（边界/规格一致性/安全模式），人终审只看 diff 是否越界、评测结果、风险点。
 5. **合并发布**：CI 服务端复跑同一套门禁；合并后 flag 默认关，灰度开，一键回滚。
 
@@ -34,23 +35,35 @@ repo/
 - **软门禁**（警告+人判）：覆盖率变化、PR 体积、AI 审查意见。
 - **度量三数**（每周）：审查耗时、返工率、缺陷逃逸率。不看生成行数与自报提速。
 
+## 五洞与本手册的对应（补洞清单）
+
+存量项目补五个洞（定义见 [discussions/2026-12-15-landing-and-usage.md](../discussions/2026-12-15-landing-and-usage.md)），每洞在本手册有对应执行件：
+
+| 洞 | 执行件 |
+|---|---|
+| 1 评测集可执行门禁 | [评测集设计指南](eval-design-guide.md) + CI `evals` job |
+| 2 服务端 CI 复跑 | [CI 门禁 workflow 示例](workflows/ci-gates.yml)（SAST/密钥/依赖白名单） |
+| 3 追溯链 | 需求单 REQ ID → 规格 → [任务卡模板](templates/task-card.md) → PR，ID 串联 |
+| 4 部署≠发布 | 规格模板「风险与回滚」+ AI 一审清单第 6 节（flag 默认关/灰度/回滚） |
+| 5 度量审查侧三数 | [度量周报模板](templates/metrics-weekly-report.md)（审查耗时/返工率/缺陷逃逸率） |
+
 ## 复利原则
 
 **本次投入应降低下一次同类工作的成本或风险，且自动生效、不依赖任何人记得。** 三层：门禁复利（验证成本随门禁累积下降）、知识复利（踩坑沉淀为模板/清单/规矩）、信任复利（证据越全，授权范围越大，并行越快）。
 
-取舍规则：**不能沉淀成门禁、模板或规矩的一次性努力，优先级自动降一档**；沉淀形态能做成门禁的不停留在规矩；降门槛凑绿是反复利，禁止。复利是否真实发生看度量三数趋势，不看文档数量。
+取舍规则：**不能沉淀成门禁、模板或规矩的一次性努力，优先级自动降一档**；同类问题第二次出现时必须已有或当次补上沉淀；沉淀形态能做成门禁的不停留在规矩；降门槛凑绿是反复利，禁止。例外：救火止损先行，事后 48 小时内补沉淀。复利是否真实发生看度量三数趋势，不看文档数量。
 
 依据与实证：[discussions/2026-12-16-compounding.md](../discussions/2026-12-16-compounding.md)；入宪条目见 constitution 模板 C-11。
 
 ## 模板与指南
 
-验证状态标注：✅ 已在 ontology-base 实跑/合并；🟡 本地已验证、未合入或真实数据未验证；⬜ 未验证，落地后回填。各文件内有详细口径。
+验证状态标注：✅ 已在 ontology-base 实跑/合并；🟡 部分验证（本地已验证未合入、真实数据未验证或逆向试跑部分验证）；⬜ 未验证，落地后回填。各文件内有详细口径；未标注者为状态未核、待回填。
 
 ### 模板（复制到目标仓库改）
 
-- [AGENTS.md 模板](templates/AGENTS.md) ✅ 任务卡三件套同批验证，agent 执行零越界
-- [结构化需求单模板](templates/requirement-sheet.md) ⬜ 需求阶段本体消歧五步（收话术→抽实体→定关系→情形矩阵→验消歧），产物四件套+验收引用；未验证待试跑，依据 [discussions/2026-12-16-requirement-ontology.md](../discussions/2026-12-16-requirement-ontology.md)
-- [规格模板](templates/spec.md)
+- [AGENTS.md 模板](templates/AGENTS.md) 🟡 与任务卡三件套同批使用、agent 执行零越界为间接证据，模板本身未经单独验证
+- [结构化需求单模板](templates/requirement-sheet.md) 🟡 需求阶段本体消歧五步（收话术→抽实体→定关系→列情形矩阵→验消歧），产物四件套+验收引用；逆向试跑部分验证（2026-12-16，样本 T-146，矩阵 vs 60 条评测期望一致率 100%），尚未前瞻验证，依据 [discussions/2026-12-16-requirement-ontology.md](../discussions/2026-12-16-requirement-ontology.md)，试跑记录 [discussions/2026-12-16-requirement-sheet-trial.md](../discussions/2026-12-16-requirement-sheet-trial.md)
+- [规格模板](templates/spec.md) ⬜ 未验证（无实跑证据，落地后回填）
 - [任务卡模板](templates/task-card.md) ✅ allowed_paths + verify_commands + Acceptance Criteria
 - [Constitution 模板](templates/constitution.md) ⬜ 不可违背的原则：原则/为什么/怎么验/例外四件套
 - [ADR 模板](templates/adr.md) ⬜ 架构决策记录：备选方案、后果、复审触发
@@ -58,8 +71,8 @@ repo/
 
 ### 指南与清单
 
-- [评测集设计指南](eval-design-guide.md) 🟡 情形覆盖、误放行优先、防假绿；30 条已合并，60 条本地实跑
+- [评测集设计指南](eval-design-guide.md) ✅ 情形覆盖、误放行优先、防假绿；60 条已合并并接真实判定引擎（T-146，PR #22），误放行 0%、召回/引用 100%；扩到 100 条未验证
 - [AI 一审检查清单](ai-review-checklist.md) ⬜ 越界/规格/测试真伪/安全，含审查 agent 提示词骨架
-- [CI 门禁 workflow 示例](workflows/ci-gates.yml) ✅ 已实跑：evals/gitleaks/dependency-allowlist/semgrep 四项均已绿（semgrep 70 项逐项分诊后 PR #23 合并前 6/6 checks 全绿；合并后 main 全绿待核），Action 固定 SHA、gitleaks 权限已实跑修正，见 `discussions/2026-12-15-semgrep-gate-lesson.md`
-- [落地节奏与检查清单](rollout-checklist.md)
-- [政务/企业强约束护栏](guardrails.md)
+- [CI 门禁 workflow 示例](workflows/ci-gates.yml) ✅ 已实跑：evals/gitleaks/dependency-allowlist/semgrep 四项均已绿（semgrep 70 项逐项分诊后 PR #23 合并，合并后 main 已核 CI #137 与 Gates #31 全绿，2026-12-16），Action 固定 SHA、gitleaks 权限已实跑修正；注意模板中 dependency-allowlist job 为占位 echo，落地须替换为真实比对脚本，见 [discussions/2026-12-15-semgrep-gate-lesson.md](../discussions/2026-12-15-semgrep-gate-lesson.md)
+- [落地节奏与检查清单](rollout-checklist.md) ⬜ 未验证（节奏为推断，落地后回填）
+- [政务/企业强约束护栏](guardrails.md) 🟡 可选叠加层，非通用核心；官方依据已逐条核实（2026-12-15），未落地实跑

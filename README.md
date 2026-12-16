@@ -14,7 +14,12 @@
 全流程讨论、深度调研报告、主张—依据对照。结论先在这里吵清楚，验证后再沉淀进 playbook。
 → [discussions/2026-12-15-full-process.md](discussions/2026-12-15-full-process.md)
 → [discussions/research-2026-12-15.md](discussions/research-2026-12-15.md)
-→ [discussions/2026-12-15-fake-green.md](discussions/2026-12-15-fake-green.md)（假绿识别：全绿不等于测到了真东西）
+→ [discussions/2026-12-16-compounding.md](discussions/2026-12-16-compounding.md)（复利原则）
+→ [discussions/2026-12-16-requirement-ontology.md](discussions/2026-12-16-requirement-ontology.md)（需求阶段本体五步）
+→ [discussions/2026-12-16-requirement-sheet-trial.md](discussions/2026-12-16-requirement-sheet-trial.md)（需求单逆向试跑）
+→ [discussions/2026-12-15-fake-green.md](discussions/2026-12-15-fake-green.md)（防假绿）
+→ [discussions/2026-12-15-semgrep-gate-lesson.md](discussions/2026-12-15-semgrep-gate-lesson.md)（门禁降级教训）
+→ [discussions/2026-12-15-landing-log.md](discussions/2026-12-15-landing-log.md)（落地日志）
 → [discussions/2026-12-15-eval-engine-probe.md](discussions/2026-12-15-eval-engine-probe.md)（评测判定接真实引擎探查结论）
 
 ## 维护方式
