@@ -8,7 +8,7 @@
 
 ```
 repo/
-├── AGENTS.md            # 200 行内地图：怎么构建、怎么测、边界在哪
+├── AGENTS.md            # 常驻入口：命令、硬边界、非可推断约定与指针（预算内，见第六洞）
 ├── docs/
 │   ├── constitution.md  # 不可违背的原则
 │   ├── requirements/    # 结构化需求单：五步产物（功能性变更）
@@ -35,9 +35,9 @@ repo/
 - **软门禁**（警告+人判）：覆盖率变化、PR 体积、AI 审查意见。
 - **度量三数**（每周）：审查耗时、返工率、缺陷逃逸率。不看生成行数与自报提速。
 
-## 五洞与本手册的对应（补洞清单）
+## 六洞与本手册的对应（补洞清单）
 
-存量项目补五个洞（定义见 [discussions/2026-12-15-landing-and-usage.md](../discussions/2026-12-15-landing-and-usage.md)），每洞在本手册有对应执行件：
+存量项目补六个洞（前五洞定义见 [discussions/2026-12-15-landing-and-usage.md](../discussions/2026-12-15-landing-and-usage.md)，第六洞见 [discussions/2026-12-18-context-engineering.md](../discussions/2026-12-18-context-engineering.md)），每洞在本手册有对应执行件：
 
 | 洞 | 执行件 |
 |---|---|
@@ -46,6 +46,7 @@ repo/
 | 3 追溯链 | 需求单 REQ ID → 规格 → [任务卡模板](templates/task-card.md) → PR，ID 串联 |
 | 4 部署≠发布 | 规格模板「风险与回滚」+ AI 一审清单第 6 节（flag 默认关/灰度/回滚） |
 | 5 度量审查侧三数 | [度量周报模板](templates/metrics-weekly-report.md)（审查耗时/返工率/缺陷逃逸率） |
+| 6 上下文工程 | [上下文工程指南](context-engineering.md) + [轻门禁脚本](tools/context-budget-check.py) + constitution C-12 ⬜ 未 A/B |
 
 ## 复利原则
 
@@ -53,7 +54,7 @@ repo/
 
 取舍规则：**不能沉淀成门禁、模板或规矩的一次性努力，优先级自动降一档**；同类问题第二次出现时必须已有或当次补上沉淀；沉淀形态能做成门禁的不停留在规矩；降门槛凑绿是反复利，禁止。例外：救火止损先行，事后 48 小时内补沉淀。复利是否真实发生看度量三数趋势，不看文档数量。
 
-依据与实证：[discussions/2026-12-16-compounding.md](../discussions/2026-12-16-compounding.md)；入宪条目见 constitution 模板 C-11。
+依据与实证：[discussions/2026-12-16-compounding.md](../discussions/2026-12-16-compounding.md)；入宪条目见 constitution 模板 C-11。沉淀进常驻上下文的每一条另须过非可推断测试与预算上限（第六洞，constitution C-12），付不起注意力税的沉淀放即时检索层、只留指针。
 
 ## 模板与指南
 
@@ -61,7 +62,7 @@ repo/
 
 ### 模板（复制到目标仓库改）
 
-- [AGENTS.md 模板](templates/AGENTS.md) 🟡 与任务卡三件套同批使用、agent 执行零越界为间接证据，模板本身未经单独验证
+- [AGENTS.md 模板](templates/AGENTS.md) 🟡 与任务卡三件套同批使用、agent 执行零越界为间接证据，模板本身未经单独验证；2026-12-18 按第六洞瘦身（删目录地图、只留指针），瘦身版未 A/B
 - [结构化需求单模板](templates/requirement-sheet.md) 🟡 需求阶段本体消歧五步（收话术→抽实体→定关系→列情形矩阵→验消歧），产物四件套+验收引用；逆向试跑部分验证（2026-12-16，样本 T-146，矩阵 vs 60 条评测期望一致率 100%），尚未前瞻验证，依据 [discussions/2026-12-16-requirement-ontology.md](../discussions/2026-12-16-requirement-ontology.md)，试跑记录 [discussions/2026-12-16-requirement-sheet-trial.md](../discussions/2026-12-16-requirement-sheet-trial.md)
 - [规格模板](templates/spec.md) ⬜ 未验证（无实跑证据，落地后回填）
 - [任务卡模板](templates/task-card.md) ✅ allowed_paths + verify_commands + Acceptance Criteria
@@ -76,3 +77,4 @@ repo/
 - [CI 门禁 workflow 示例](workflows/ci-gates.yml) ✅ 已实跑：evals/gitleaks/dependency-allowlist/semgrep 四项均已绿（semgrep 70 项逐项分诊后 PR #23 合并，合并后 main 已核 CI #137 与 Gates #31 全绿，2026-12-16），Action 固定 SHA、gitleaks 权限已实跑修正；注意模板中 dependency-allowlist job 为占位 echo，落地须替换为真实比对脚本，见 [discussions/2026-12-15-semgrep-gate-lesson.md](../discussions/2026-12-15-semgrep-gate-lesson.md)
 - [落地节奏与检查清单](rollout-checklist.md) ⬜ 未验证（节奏为推断，落地后回填）
 - [政务/企业强约束护栏](guardrails.md) 🟡 可选叠加层，非通用核心；官方依据已逐条核实（2026-12-15），未落地实跑
+- [上下文工程指南](context-engineering.md) ⬜ 第六洞：五条规矩+常驻文件骨架+轻门禁说明；脚本 [tools/context-budget-check.py](tools/context-budget-check.py) 已本地自测红/绿双向通过，语义收益与预算数值待样本仓 A/B

@@ -21,6 +21,7 @@
 → [discussions/2026-12-15-semgrep-gate-lesson.md](discussions/2026-12-15-semgrep-gate-lesson.md)（门禁降级教训）
 → [discussions/2026-12-15-landing-log.md](discussions/2026-12-15-landing-log.md)（落地日志）
 → [discussions/2026-12-15-eval-engine-probe.md](discussions/2026-12-15-eval-engine-probe.md)（评测判定接真实引擎探查结论）
+→ [discussions/2026-12-18-context-engineering.md](discussions/2026-12-18-context-engineering.md)（第六洞立洞决策：上下文工程，未 A/B）
 
 ## 维护方式
 持续挖掘新证据，按日期追加到 discussions/；主张与依据一一对应，区分实证、厂商宣称与推断；成熟结论再升级进 playbook/。

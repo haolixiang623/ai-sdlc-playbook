@@ -1,29 +1,26 @@
-# AGENTS.md（模板，控制在 200 行内）
+# AGENTS.md（模板：常驻上下文，只留非可推断信息）
 
-## 项目一句话
-<这个仓库做什么、给谁用>
+> 用法：复制到目标仓库根目录，逐行过非可推断测试——「agent 读仓库本身得不到这条吗」，得得到的删（目录概览、lint 已强制的规则、框架常识、README 已写明的）。预算建议线 ≤200 行 / ≤12000 字符（推断，待 A/B 定标），用 `context-budget-check.py` 静态检查，见 [../context-engineering.md](../context-engineering.md)。
+> 与 constitution 的分工：本文件是常驻入口（命令、硬边界、非可推断约定与指针）；constitution 是宪法（什么永远不能做、为什么、谁能破例）。冲突时 constitution 优先。
+> 验证状态：🟡 与任务卡三件套同批使用、agent 执行零越界为间接证据，模板本身未经单独验证；2026-12-18 按第六洞规矩瘦身（删目录地图、只留指针），瘦身版未 A/B。
 
-## 怎么构建与测试
+## 命令（仓库里推断不出的确切写法）
 - 构建：`<command>`
 - 单测：`<command>`
-- 评测：`<command>`（核心指标门槛见 evals/README）
+- 评测：`<command>`（核心指标门槛见评测集说明，指针：`<path>`）
 - Lint/类型：`<command>`
-
-## 目录地图
-- `src/`：<说明>
-- `docs/specs/`：功能规格，先读再改
-- `tasks/`：任务卡，执行前确认 allowed_paths
-- `evals/`：评测集，只读，改动走单独 PR 人审
-- `docs/constitution.md`：不可违背的原则，与本文件冲突时 constitution 优先
-- `docs/requirements/`：结构化需求单；`docs/decisions/`：ADR
 
 ## 硬边界（不可违背）
 - 只改任务卡 allowed_paths 内的文件
-- 不改测试凑绿；测试与评测集改动单独 PR
+- 不改测试凑绿；测试与评测集改动走单独 PR 人审
 - 不引入白名单外依赖；新依赖先说明理由等人批
 - 不提交密钥、真实数据；示例数据必须合成/脱敏
 - 涉及删除、发布、对外发送的动作，先停下等人确认
 - 不改 `.github/workflows/`（人工通道）与 constitution（修宪单独 PR）
+
+## 非可推断约定与指针（读代码得不到的才写）
+- <约定：如某模块的历史包袱、某接口的兼容承诺，一句一条，附决策记录指针>
+- 指针：功能规格在 `docs/specs/`（先读再改）；结构化需求单在 `docs/requirements/`；ADR 在 `docs/decisions/`；任务卡在 `tasks/`（执行前确认 allowed_paths）；评测集在 `evals/`（只读）；不可违背原则见 `docs/constitution.md`
 
 ## 交付标准
 - 验收命令全部跑通并贴出结果

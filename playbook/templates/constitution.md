@@ -1,8 +1,8 @@
 # Constitution 模板（项目不可违背的原则）
 
 > 用法：复制到目标仓库 `docs/constitution.md`，删掉本说明与 `<>` 占位条目（如 C-03/C-06/C-10），逐条改成自己项目的原则。删占位后保留原条号不重排（C-11 等交叉引用不失效），新原则续号。
-> 与 AGENTS.md 的分工：AGENTS.md 是地图（怎么构建、目录在哪、200 行内）；constitution 是宪法（什么永远不能做、为什么、谁能破例）。冲突时 constitution 优先。
-> 验证状态：**未验证**——概念来自 Spec Kit 调研（见 [../../discussions/research-2026-12-15.md](../../discussions/research-2026-12-15.md)），ontology-base 尚未落地独立 constitution 文件；整份模板未经验证；单条原则在样本项目有实跑证据：C-01（评测门禁 CI 阻断，PR #11/#22）、C-02（allowed_paths 隔离、测试改动单独 PR）、C-07（agent 不自批自合、workflows 人工通道实际执行），其余条目未验证。
+> 与 AGENTS.md 的分工：AGENTS.md 是常驻入口（命令、硬边界、非可推断约定与指针，预算内）；constitution 是宪法（什么永远不能做、为什么、谁能破例）。冲突时 constitution 优先。
+> 验证状态：**未验证**——概念来自 Spec Kit 调研（见 [../../discussions/research-2026-12-15.md](../../discussions/research-2026-12-15.md)），ontology-base 尚未落地独立 constitution 文件；整份模板未经验证；单条原则在样本项目有实跑证据：C-01（评测门禁 CI 阻断，PR #11/#22）、C-02（allowed_paths 隔离、测试改动单独 PR）、C-07（agent 不自批自合、workflows 人工通道实际执行），其余条目未验证（含 2026-12-18 新增 C-12，轻门禁脚本已本地自测，语义收益未 A/B）。
 
 - 版本：v<0.1>
 - 生效日期：<YYYY-MM-DD>
@@ -93,6 +93,12 @@
 - 为什么：靠人肉审查与记忆防坑是线性成本，换人即重踩；降门槛凑绿更是花掉门禁可信度本金的反复利。
 - 怎么验：任务卡验收含「沉淀物」一项（门禁/模板/规矩链接或明确声明一次性，见 [task-card.md](task-card.md)）；度量三数趋势复核复利是否真实发生。依据见 [../../discussions/2026-12-16-compounding.md](../../discussions/2026-12-16-compounding.md)。
 - 例外：救火止损先行，事后 48 小时内补沉淀；例外与补沉淀期限记入任务卡。
+
+### C-12 常驻上下文有预算（与 C-11 并列）
+- 原则：常驻上下文文件（AGENTS.md / constitution 类）每行须过非可推断测试（agent 读仓库本身得不到才留）；总量不超预算上限（默认建议线 AGENTS 类 ≤200 行 / ≤12000 字符，数值待样本 A/B 定标），超限先删后加；自动生成的上下文文件默认不采信，逐行过滤后才可入仓。沉淀（C-11）进常驻层的每一条同样过此测试，付不起注意力税的沉淀放即时检索层、常驻层只留指针。
+- 为什么：常驻上下文是 agent 每一步都要付的注意力税；长度与干扰本身造成性能退化，沉淀无预算会让复利机制自我稀释。依据见 [../../discussions/2026-12-18-context-engineering.md](../../discussions/2026-12-18-context-engineering.md)（实证/厂商口径/推断分开标注，预算数值与收益未 A/B 前为未验证）。
+- 怎么验：轻门禁脚本 `context-budget-check.py` 静态检查行数/字符预算、目录树式概览、与 lint 重复嫌疑（见 [../context-engineering.md](../context-engineering.md)）；语义质量由样本 A/B 验收，不靠门禁假装。误报在文件处写明理由待终审，不降门槛凑绿。
+- 例外：<批准人> 在 PR 中显式批准超预算并写明理由与回收期限；例外记录在变更记录。
 
 ## 修宪流程
 
