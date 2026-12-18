@@ -1,6 +1,6 @@
 # 上下文工程指南（第六洞）
 
-> 验证状态：⬜ **未验证**——规矩依据见 [discussions/2026-12-18-context-engineering.md](../discussions/2026-12-18-context-engineering.md)（实证/厂商口径/推断已分开标注）；轻门禁脚本已本地自测红/绿双向通过；语义收益与预算数值待样本仓 A/B，A/B 前不得声称已验证。
+> 验证状态：⬜ **未验证**——规矩依据见 [discussions/2026-12-18-context-engineering.md](../discussions/2026-12-18-context-engineering.md)（实证/厂商口径/推断已分开标注）；轻门禁脚本已本地自测红/绿双向通过；语义收益与预算数值待样本仓 A/B，A/B 前不得声称已验证。默认供给方式已拍板采用指针式按需检索（B 臂），理由是预载 token 成本低（试点预载 525 vs 16,719 字符），成功率收益未验证，见 [A/B 设计与决策](../discussions/2026-12-18-context-ab-design.md)。
 > 适用：任何让编码 agent 干活的仓库，与业务领域、模型、工具无关。
 
 一句话：**常驻上下文是每一步都要付的注意力税，只留 agent 读仓库本身得不到的东西。**
