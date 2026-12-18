@@ -11,6 +11,8 @@
 #   升级须先本地复跑分诊 diff，勿用浮动 tag；落地时可再钉 digest。
 # 教训：Action 必须固定完整 SHA（可变 tag 会被 Semgrep 自家规则拦）；
 # gitleaks PR 扫描需要 pull-requests: read，缺了直接 403。
+# context-budget job 为后加的警告模式（定标前不阻断），未在 CI 实跑，
+# 不在上述实跑绿过之列，详见该 job 处注释。
 name: ci-gates
 on:
   pull_request:
@@ -55,3 +57,19 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
       - name: Dependency allowlist
         run: echo "compare new deps against .github/dependency-allowlist.txt, fail if not listed"
+
+  # 上下文预算轻门禁（第六洞）：警告模式，定标前不阻断。
+  # 阈值仍是推断建议线、未 A/B 定标，故 continue-on-error 只报不拦；
+  # 定标且样本仓实跑验证后，去掉 continue-on-error 升为硬门禁，
+  # 不得靠调高阈值凑绿。下方路径为本仓布局示例，落地目标仓时
+  # 改为该仓常驻上下文文件（如 AGENTS.md）与脚本实际位置。
+  # 本 job 尚未在 CI 实跑（本地自测通过，见 playbook/README.md 标注）。
+  context-budget:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Context budget self-test (warning)
+        run: python3 playbook/tools/context-budget-check.py --self-test
+      - name: Context budget (warning)
+        run: python3 playbook/tools/context-budget-check.py playbook/templates/AGENTS.md playbook/templates/constitution.md

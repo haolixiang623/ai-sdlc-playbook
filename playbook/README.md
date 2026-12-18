@@ -46,7 +46,7 @@ repo/
 | 3 追溯链 | 需求单 REQ ID → 规格 → [任务卡模板](templates/task-card.md) → PR，ID 串联 |
 | 4 部署≠发布 | 规格模板「风险与回滚」+ AI 一审清单第 6 节（flag 默认关/灰度/回滚） |
 | 5 度量审查侧三数 | [度量周报模板](templates/metrics-weekly-report.md)（审查耗时/返工率/缺陷逃逸率） |
-| 6 上下文工程 | [上下文工程指南](context-engineering.md) + [轻门禁脚本](tools/context-budget-check.py) + constitution C-12 ⬜ 未 A/B |
+| 6 上下文工程 | [上下文工程指南](context-engineering.md) + [轻门禁脚本](tools/context-budget-check.py)（--json 输出、带理由豁免标记）+ CI `context-budget` 警告 job（定标前不阻断）+ constitution C-12 ⬜ 未 A/B |
 
 ## 复利原则
 
@@ -74,7 +74,8 @@ repo/
 
 - [评测集设计指南](eval-design-guide.md) ✅ 情形覆盖、误放行优先、防假绿；60 条已合并并接真实判定引擎（T-146，PR #22），误放行 0%、召回/引用 100%；扩到 100 条未验证
 - [AI 一审检查清单](ai-review-checklist.md) ⬜ 越界/规格/测试真伪/安全，含审查 agent 提示词骨架
-- [CI 门禁 workflow 示例](workflows/ci-gates.yml) ✅ 已实跑：evals/gitleaks/dependency-allowlist/semgrep 四项均已绿（semgrep 70 项逐项分诊后 PR #23 合并，合并后 main 已核 CI #137 与 Gates #31 全绿，2026-12-16），Action 固定 SHA、gitleaks 权限已实跑修正；注意模板中 dependency-allowlist job 为占位 echo，落地须替换为真实比对脚本，见 [discussions/2026-12-15-semgrep-gate-lesson.md](../discussions/2026-12-15-semgrep-gate-lesson.md)
+- [CI 门禁 workflow 示例](workflows/ci-gates.yml) ✅ 已实跑：evals/gitleaks/dependency-allowlist/semgrep 四项均已绿（semgrep 70 项逐项分诊后 PR #23 合并，合并后 main 已核 CI #137 与 Gates #31 全绿，2026-12-16），Action 固定 SHA、gitleaks 权限已实跑修正；注意模板中 dependency-allowlist job 为占位 echo，落地须替换为真实比对脚本，见 [discussions/2026-12-15-semgrep-gate-lesson.md](../discussions/2026-12-15-semgrep-gate-lesson.md)；后加的 `context-budget` 警告 job 🟡 本地自测与 YAML 解析通过、未入 CI 实跑，定标前不阻断（continue-on-error），定标验证后才升硬门禁
 - [落地节奏与检查清单](rollout-checklist.md) ⬜ 未验证（节奏为推断，落地后回填）
 - [政务/企业强约束护栏](guardrails.md) 🟡 可选叠加层，非通用核心；官方依据已逐条核实（2026-12-15），未落地实跑
-- [上下文工程指南](context-engineering.md) ⬜ 第六洞：五条规矩+常驻文件骨架+轻门禁说明；脚本 [tools/context-budget-check.py](tools/context-budget-check.py) 已本地自测红/绿双向通过，语义收益与预算数值待样本仓 A/B
+- [上下文工程指南](context-engineering.md) ⬜ 第六洞：五条规矩+常驻文件骨架+轻门禁说明；脚本 [tools/context-budget-check.py](tools/context-budget-check.py) 🟡 本地自测红/绿双向通过（含 --json 可解析与退出码、带理由豁免降 WARN、空理由不豁免、预算/自动生成标记不豁免），未入 CI 实跑（警告 job 待实跑），语义收益与预算数值待样本仓 A/B
+- [Markdown 断链检查工具](tools/link-check.py) 🟡 零依赖，扫 .md 相对链接（忽略外链/纯锚点/代码示例，断链逐条报文件:行号）；本地自测红/绿双向通过、全仓扫描无断链，未入 CI 实跑
