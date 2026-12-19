@@ -48,6 +48,30 @@ repo/
 | 5 度量审查侧三数 | [度量周报模板](templates/metrics-weekly-report.md)（审查耗时/返工率/缺陷逃逸率） |
 | 6 上下文工程 | [上下文工程指南](context-engineering.md) + [轻门禁脚本](tools/context-budget-check.py)（--json 输出、带理由豁免标记）+ CI `context-budget` 警告 job（定标前不阻断）+ constitution C-12 ⬜ 未 A/B |
 
+## 试点规矩（2026-12-20 批准，🟡 试点中/未验证）
+
+来源：[discussions/2026-12-20-top-projects-mining.md](../discussions/2026-12-20-top-projects-mining.md) 候选 #2、#6；试点后用度量三数回填，不达预期即撤。
+
+### Flaky 测试隔离：红灯必须可信（补洞 2 盲区）
+
+防假绿也要防假红——假红训练所有人无视红灯、习惯性重跑，硬门禁名存实亡。规矩（轻量版，先立规矩与登记表，不写自动监测脚本）：
+
+- 测试被判定 flaky（同代码时红时绿）才可隔离：移出阻断路径，但继续运行、继续统计，不许直接删或跳过。
+- 隔离必须登记：测试名、判定证据、原因、负责人、隔离日期、**到期日**。无登记的隔离视为降门槛凑绿，禁止。
+- 到期回收：到期未修复的，自动恢复阻断或删除该测试并说明覆盖损失；不许无限续期，续期须重新登记理由。
+- 隔离清单进[度量周报](templates/metrics-weekly-report.md)可见，隔离数与超期数每周呈现。
+- 依据：Google Testing Blog 2016-05《Flaky Tests at Google and How We Mitigate Them》https://testing.googleblog.com/2016/05/flaky-tests-at-google-and-how-we.html （2016 年数据，量级参考非现值）；迁移判断为推断，🟡 未验证。
+
+### 缺陷反向追溯：逃逸缺陷三必填（强化洞 3+洞 5）
+
+追溯链不止正向（需求→PR），还要反向：每个逃逸缺陷（合并后才发现的问题）登记时必填三项，进周报缺陷逃逸率明细：
+
+1. **引入变更**：哪次 PR/提交引入（查不到写「未定位」+ 已查范围，不许空着）。
+2. **漏检门禁**：当时哪道门禁本该拦住、为什么没拦（无此门禁也是一种答案）。
+3. **沉淀物**：本次补的门禁/评测条目/规矩链接，或明确声明一次性（C-11）；无沉淀的缺陷登记不算关闭。
+
+依据：Linux kernel 官方文档《Handling regressions》https://docs.kernel.org/6.0/process/handling-regressions.html （流程为 kernel 社区现行制度）；轻量版迁移为推断，🟡 未验证。
+
 ## 复利原则
 
 **本次投入应降低下一次同类工作的成本或风险，且自动生效、不依赖任何人记得。** 三层：门禁复利（验证成本随门禁累积下降）、知识复利（踩坑沉淀为模板/清单/规矩）、信任复利（证据越全，授权范围越大，并行越快）。
@@ -58,7 +82,7 @@ repo/
 
 ## 模板与指南
 
-验证状态标注：✅ 已在 ontology-base 实跑/合并；🟡 部分验证（本地已验证未合入、真实数据未验证或逆向试跑部分验证）；⬜ 未验证，落地后回填。各文件内有详细口径；未标注者为状态未核、待回填。
+验证状态标注：✅ 已在 样本项目实跑/合并；🟡 部分验证（本地已验证未合入、真实数据未验证或逆向试跑部分验证）；⬜ 未验证，落地后回填。各文件内有详细口径；未标注者为状态未核、待回填。
 
 ### 模板（复制到目标仓库改）
 
@@ -68,12 +92,12 @@ repo/
 - [任务卡模板](templates/task-card.md) ✅ allowed_paths + verify_commands + Acceptance Criteria
 - [Constitution 模板](templates/constitution.md) ⬜ 不可违背的原则：原则/为什么/怎么验/例外四件套
 - [ADR 模板](templates/adr.md) ⬜ 架构决策记录：备选方案、后果、复审触发
-- [度量周报模板](templates/metrics-weekly-report.md) 🟡 三数口径 fixture 验算通过，真实基线待导出
+- [度量周报模板](templates/metrics-weekly-report.md) 🟡 三数口径 fixture 验算通过，真实基线已出（W51：审查耗时中位 0.1h、P90 6.3h，n=23，2026-12-20 真跑），趋势待多周积累
 
 ### 指南与清单
 
 - [评测集设计指南](eval-design-guide.md) ✅ 情形覆盖、误放行优先、防假绿；60 条已合并并接真实判定引擎（T-146，PR #22），误放行 0%、召回/引用 100%；扩到 100 条未验证
-- [AI 一审检查清单](ai-review-checklist.md) ⬜ 越界/规格/测试真伪/安全，含审查 agent 提示词骨架
+- [AI 一审检查清单](ai-review-checklist.md) ⬜ 越界/规格/测试真伪/安全，含审查 agent 提示词骨架；影子层规矩与试点（只建议不裁决、20 PR 只记录）见 [discussions/2026-12-18-ai-review-shadow.md](../discussions/2026-12-18-ai-review-shadow.md)，本清单为影子层试点输入之一，试点出数后回填两处状态
 - [CI 门禁 workflow 示例](workflows/ci-gates.yml) ✅ 已实跑：evals/gitleaks/dependency-allowlist/semgrep 四项均已绿（semgrep 70 项逐项分诊后 PR #23 合并，合并后 main 已核 CI #137 与 Gates #31 全绿，2026-12-16），Action 固定 SHA、gitleaks 权限已实跑修正；注意模板中 dependency-allowlist job 为占位 echo，落地须替换为真实比对脚本，见 [discussions/2026-12-15-semgrep-gate-lesson.md](../discussions/2026-12-15-semgrep-gate-lesson.md)；后加的 `context-budget` 警告 job 🟡 本地自测与 YAML 解析通过、未入 CI 实跑，定标前不阻断（continue-on-error），定标验证后才升硬门禁
 - [落地节奏与检查清单](rollout-checklist.md) ⬜ 未验证（节奏为推断，落地后回填）
 - [政务/企业强约束护栏](guardrails.md) 🟡 可选叠加层，非通用核心；官方依据已逐条核实（2026-12-15），未落地实跑

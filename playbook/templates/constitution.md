@@ -2,7 +2,7 @@
 
 > 用法：复制到目标仓库 `docs/constitution.md`，删掉本说明与 `<>` 占位条目（如 C-03/C-06/C-10），逐条改成自己项目的原则。删占位后保留原条号不重排（C-11 等交叉引用不失效），新原则续号。
 > 与 AGENTS.md 的分工：AGENTS.md 是常驻入口（命令、硬边界、非可推断约定与指针，预算内）；constitution 是宪法（什么永远不能做、为什么、谁能破例）。冲突时 constitution 优先。
-> 验证状态：**未验证**——概念来自 Spec Kit 调研（见 [../../discussions/research-2026-12-15.md](../../discussions/research-2026-12-15.md)），ontology-base 尚未落地独立 constitution 文件；整份模板未经验证；单条原则在样本项目有实跑证据：C-01（评测门禁 CI 阻断，PR #11/#22）、C-02（allowed_paths 隔离、测试改动单独 PR）、C-07（agent 不自批自合、workflows 人工通道实际执行），其余条目未验证（含 2026-12-18 新增 C-12，轻门禁脚本已本地自测，语义收益未 A/B）。
+> 验证状态：**未验证**——概念来自 Spec Kit 调研（见 [../../discussions/research-2026-12-15.md](../../discussions/research-2026-12-15.md)），样本项目尚未落地独立 constitution 文件；整份模板未经验证；单条原则在样本项目有实跑证据：C-01（评测门禁 CI 阻断，PR #11/#22）、C-02（allowed_paths 隔离、测试改动单独 PR）、C-07（agent 不自批自合、workflows 人工通道实际执行），其余条目未验证（含 2026-12-18 新增 C-12，轻门禁脚本已本地自测，语义收益未 A/B）。
 
 - 版本：v<0.1>
 - 生效日期：<YYYY-MM-DD>

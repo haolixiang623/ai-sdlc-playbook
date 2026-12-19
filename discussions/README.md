@@ -1,0 +1,32 @@
+# discussions 索引
+
+讨论与调研区：结论先在这里吵清楚，验证后再沉淀进 [../playbook/](../playbook/README.md)。
+状态口径：**已落地**＝结论已进 playbook 并实跑/合并；**试点中**＝已批准试点、数据积累中；
+**待验证**＝已入仓但关键验证未做，标注如实保留。
+
+## 2026-12-15 立项与五洞
+
+- [research-2026-12-15.md](research-2026-12-15.md) — AI 时代软件开发全流程最佳实践调研报告，全部结论的依据源。状态：已落地（依据库）。
+- [2026-12-15-full-process.md](2026-12-15-full-process.md) — 全流程六段讨论：每段 AI 改变了什么。状态：已落地（框架定稿）。
+- [2026-12-15-landing-and-usage.md](2026-12-15-landing-and-usage.md) — 五洞定义与使用方式（补洞不推倒重来），是 playbook 六洞表前五洞的定义源。状态：已落地。
+- [2026-12-15-landing-log.md](2026-12-15-landing-log.md) — 第一天落地日志：各洞实际合并了什么、指标多少。与上一条区别：这篇是「日志」（发生了什么），上一条是「定义」（规矩是什么）。状态：已落地（历史记录）。
+- [2026-12-15-eval-engine-probe.md](2026-12-15-eval-engine-probe.md) — 探查评测判定能否接真实引擎，结论为当时不能、后建判定引擎。状态：已结案。
+- [2026-12-15-fake-green.md](2026-12-15-fake-green.md) — 假绿识别：全绿不等于测到了真东西，检查清单已沉淀进评测指南。状态：已落地。
+- [2026-12-15-semgrep-gate-lesson.md](2026-12-15-semgrep-gate-lesson.md) — 门禁降门槛未遂教训：硬门禁不降门槛凑绿的由来。状态：已落地。
+
+## 2026-12-16 复利与需求五步
+
+- [2026-12-16-compounding.md](2026-12-16-compounding.md) — 复利原则：一次性努力须沉淀成门禁/模板/规矩（constitution C-11）。状态：已落地。
+- [2026-12-16-requirement-ontology.md](2026-12-16-requirement-ontology.md) — 需求阶段消歧五步方法论，产出结构化需求单。状态：待验证（逆向试跑部分验证，待真实功能变更前瞻试跑）。
+- [2026-12-16-requirement-sheet-trial.md](2026-12-16-requirement-sheet-trial.md) — 需求单模板逆向试跑记录（情形矩阵 vs 评测期望一致率 100%）。状态：待验证（同上）。
+
+## 2026-12-18 第六洞与 AI 评审影子层
+
+- [2026-12-18-context-engineering.md](2026-12-18-context-engineering.md) — 立洞决策：上下文工程为第六洞（常驻一页纸+指针按需检索为默认）。状态：已落地，语义收益待验证（未 A/B）。
+- [2026-12-18-context-ab-design.md](2026-12-18-context-ab-design.md) — 上下文供给 A/B 设计稿；试点后默认 B 方式已拍板，正式 A/B 降为可选。状态：待验证（等真实任务顺带分臂）。
+- [2026-12-18-ai-review-shadow.md](2026-12-18-ai-review-shadow.md) — AI 代码评审影子层规矩：只建议不裁决、永不作阻断门禁。状态：试点中（20 PR 只记录不展示）。与 [../playbook/ai-review-checklist.md](../playbook/ai-review-checklist.md) 的关系：清单是「审什么」的执行件、本稿是「影子层怎么运行与判定去留」的规矩，清单为试点输入之一。
+
+## 2026-12-20 停滞期整理与挖掘
+
+- [2026-12-20-file-organization-audit.md](2026-12-20-file-organization-audit.md) — 全仓文件整理审计（8 项发现）。状态：已审核批准，执行批落地中。
+- [2026-12-20-top-projects-mining.md](2026-12-20-top-projects-mining.md) — 世界顶级项目工程实践挖掘（8 候选，采纳试点 3）。状态：已审核批准，试点规矩落地中（🟡 未验证）。

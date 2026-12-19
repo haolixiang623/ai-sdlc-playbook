@@ -1,4 +1,4 @@
-# CI 硬门禁示例（ontology-base 实跑，逐 job 标注如下）
+# CI 硬门禁示例（样本项目 实跑，逐 job 标注如下）
 # 实跑绿过：evals / gitleaks / dependency-allowlist / semgrep 四项均已绿；
 #   semgrep 首跑 70 项 blocking 已逐项分诊（T-147），PR #23 合并，合并后
 #   main 已核 CI #137 与 Gates #31 全绿（2026-12-16）。本模板 semgrep 仍为
