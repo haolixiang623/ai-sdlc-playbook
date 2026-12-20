@@ -1,0 +1,31 @@
+# 本仓自检：卖门禁的仓库，自己先过自己的门禁。
+# push / PR 时跑断链检查与上下文预算检查（含双向自测，防假绿）。
+name: self-check
+
+"on":
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  self-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: 断链检查自测（好样本绿、坏样本红）
+        run: python3 playbook/tools/link-check.py --self-test
+      - name: 全仓断链检查
+        run: python3 playbook/tools/link-check.py .
+      - name: 上下文预算自测（合规绿、违规红）
+        run: python3 playbook/tools/context-budget-check.py --self-test
+      - name: 模板预算检查
+        run: >-
+          python3 playbook/tools/context-budget-check.py
+          playbook/templates/AGENTS.md
+          playbook/templates/constitution.md
