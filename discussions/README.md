@@ -30,3 +30,7 @@
 
 - [2026-12-20-file-organization-audit.md](2026-12-20-file-organization-audit.md) — 全仓文件整理审计（8 项发现）。状态：已审核批准，执行批落地中。
 - [2026-12-20-top-projects-mining.md](2026-12-20-top-projects-mining.md) — 世界顶级项目工程实践挖掘（8 候选，采纳试点 3）。状态：已审核批准，试点规矩落地中（🟡 未验证）。
+
+## 2026-12-21 外部结论留痕
+
+- [2026-12-21-ai-decision-engine.md](2026-12-21-ai-decision-engine.md) — AI 决策引擎方法论（Theo 与外部 agent 沟通结论整份留痕）。状态：待提炼，未入 playbook；文中案例数字未核实。
