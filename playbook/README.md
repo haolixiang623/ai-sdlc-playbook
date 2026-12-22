@@ -96,7 +96,7 @@ repo/
 
 ### 指南与清单
 
-- [评测集设计指南](eval-design-guide.md) ✅ 情形覆盖、误放行优先、防假绿；60 条已合并并接真实判定引擎（T-146，PR #22），误放行 0%、召回/引用 100%；扩到 100 条未验证
+- [评测集设计指南](eval-design-guide.md) ✅ 情形覆盖、误放行优先、防假绿；60 条已合并并接真实判定引擎（T-146，PR #22），误放行 0%、召回/引用 100%；扩到 100 条未验证；含模型升级回归门禁规矩 🟡 未验证（换模型/改 Prompt/改检索参数触发全量回归+Shadow，2026-12-23 入规矩，待首次真实触发实测）
 - [AI 一审检查清单](ai-review-checklist.md) ⬜ 越界/规格/测试真伪/安全，含审查 agent 提示词骨架；影子层规矩与试点（只建议不裁决、20 PR 只记录）见 [discussions/2026-12-18-ai-review-shadow.md](../discussions/2026-12-18-ai-review-shadow.md)，本清单为影子层试点输入之一，试点出数后回填两处状态
 - [CI 门禁 workflow 示例](workflows/ci-gates.yml) ✅ 已实跑：evals/gitleaks/dependency-allowlist/semgrep 四项均已绿（semgrep 70 项逐项分诊后 PR #23 合并，合并后 main 已核 CI #137 与 Gates #31 全绿，2026-12-16），Action 固定 SHA、gitleaks 权限已实跑修正；注意模板中 dependency-allowlist job 为占位 echo，落地须替换为真实比对脚本，见 [discussions/2026-12-15-semgrep-gate-lesson.md](../discussions/2026-12-15-semgrep-gate-lesson.md)；后加的 `context-budget` 警告 job 🟡 本地自测与 YAML 解析通过；本仓自检 CI（`.github/workflows/self-check.yml`，断链+上下文预算+双向自测）已于 2026-12-20 首跑绿（Actions run success），样本项目侧警告 job 定标前不阻断（continue-on-error），定标验证后才升硬门禁
 - [落地节奏与检查清单](rollout-checklist.md) ⬜ 未验证（节奏为推断，落地后回填）
