@@ -35,3 +35,4 @@
 
 - [2026-12-21-ai-decision-engine.md](2026-12-21-ai-decision-engine.md) — AI 决策引擎方法论（Theo 与外部 agent 沟通结论整份留痕）。状态：待提炼，未入 playbook；文中案例数字未核实。
 - [2026-12-23-decision-engine-distilled.md](2026-12-23-decision-engine-distilled.md) — 决策引擎三点提炼：运行时裁决层（候选第七洞）+ 决策单元四要素契约骨架 + 模型升级回归门禁。状态：2026-12-23 Theo 批准三项全按推荐——第七洞观察中、四要素已试填（缺口已记录，暂不进 templates）、模型升级回归门禁已入 playbook 规矩 🟡 未验证。
+- [2026-12-23-requirement-sheet-t166-trial.md](2026-12-23-requirement-sheet-t166-trial.md) — 需求单五步前瞻试跑（真实任务卡样本：智能预约适配器）：矩阵空格 9 格、待业务确认判定 9 条。状态：试跑已启动 🟡，判定一致率与返工率未回填，不升级验证。
