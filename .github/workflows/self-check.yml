@@ -29,3 +29,5 @@ jobs:
           python3 playbook/tools/context-budget-check.py
           playbook/templates/AGENTS.md
           playbook/templates/constitution.md
+      - name: 本体触发评估自测（合规绿、违规红）
+        run: python3 playbook/tools/ontology-trigger-check.py --self-test
