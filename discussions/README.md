@@ -34,3 +34,4 @@
 ## 2026-12-21 外部结论留痕
 
 - [2026-12-21-ai-decision-engine.md](2026-12-21-ai-decision-engine.md) — AI 决策引擎方法论（Theo 与外部 agent 沟通结论整份留痕）。状态：待提炼，未入 playbook；文中案例数字未核实。
+- [2026-12-23-decision-engine-distilled.md](2026-12-23-decision-engine-distilled.md) — 决策引擎三点提炼：运行时裁决层（候选第七洞）+ 决策单元四要素契约骨架 + 模型升级回归门禁。状态：⬜ 待审核草案，未验证，未入 playbook。
