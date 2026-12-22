@@ -17,6 +17,9 @@
 
 用法：
   ontology-trigger-check.py <任务卡文件或目录> [...]  # 目录递归扫 .md
+  ontology-trigger-check.py --active-only <目录>     # 只查未完成卡（frontmatter
+                                                     # status 非 done/cancelled；
+                                                     # 无 status 的索引文件跳过）
   ontology-trigger-check.py --self-test              # 好/坏样本证明能绿也能红
 
 退出码：0 全部通过；1 有违规；2 用法/读取错误。
@@ -115,25 +118,49 @@ def iter_task_cards(paths):
             yield path
 
 
-def run(paths, out=sys.stdout):
+STATUS_RE = re.compile(r"^status[:：]\s*(\S+)\s*$", re.M)
+DONE_STATUSES = {"done", "cancelled", "canceled", "closed"}
+
+
+def card_status(text):
+    """取 frontmatter 里的 status；无 frontmatter/status 返回 None。"""
+    if not text.startswith("---"):
+        return None
+    end = text.find("\n---", 3)
+    head = text[:end] if end > 0 else text[:2000]
+    m = STATUS_RE.search(head)
+    return m.group(1).strip("\"'").lower() if m else None
+
+
+def run(paths, out=sys.stdout, active_only=False):
     files = list(iter_task_cards(paths))
     if not files:
         print("没有可检查的任务卡文件", file=sys.stderr)
         return 2
     bad = 0
+    checked = 0
+    skipped = 0
     for f in files:
         try:
             text = f.read_text(encoding="utf-8")
         except OSError as e:
             print(f"{f}: 读取失败 {e}", file=sys.stderr)
             return 2
+        if active_only:
+            status = card_status(text)
+            if status is None or status in DONE_STATUSES:
+                skipped += 1
+                continue
+        checked += 1
         for problem in check_text(text):
             print(f"{f}: {problem}", file=out)
             bad += 1
+    suffix = f"（跳过已完成/非任务卡 {skipped} 个）" if active_only else ""
     if bad:
-        print(f"本体触发评估检查未通过：{bad} 处违规 / {len(files)} 张任务卡", file=out)
+        print(f"本体触发评估检查未通过：{bad} 处违规 / {checked} 张任务卡{suffix}",
+              file=out)
         return 1
-    print(f"本体触发评估检查通过：{len(files)} 张任务卡声明齐全", file=out)
+    print(f"本体触发评估检查通过：{checked} 张任务卡声明齐全{suffix}", file=out)
     return 0
 
 
@@ -191,8 +218,30 @@ def self_test(out=sys.stdout):
             if (rc == 0) != expect_pass:
                 print(f"FAIL {name}（文件级退出码 {rc}）", file=out)
                 failures += 1
+        # --active-only：done 卡与无 status 索引文件跳过，ready 卡照查
+        active_cases = [
+            ("active-only 跳过 done 无声明卡",
+             "---\nid: T-1\nstatus: done\n---\n# 旧卡\n", 0),
+            ("active-only 跳过无 status 索引",
+             "# BOARD\n索引\n", 0),
+            ("active-only ready 无声明判红",
+             "---\nid: T-2\nstatus: ready\n---\n# 新卡\n", 1),
+            ("active-only review 有声明判绿",
+             "---\nid: T-3\nstatus: review\n---\n"
+             + CARD.format(conclusion="不走", link="无",
+                           reason="纯技术重构，无业务判定变更", due="无"), 0),
+        ]
+        for name, text, expect_rc in active_cases:
+            f = Path(td) / "active.md"
+            f.write_text(text, encoding="utf-8")
+            rc = run([str(f)], out=io.StringIO(), active_only=True)
+            ok = rc == expect_rc
+            print(f"{'PASS' if ok else 'FAIL'} {name}"
+                  + ("" if ok else f"（退出码 {rc}，期望 {expect_rc}）"), file=out)
+            failures += 0 if ok else 1
     print(f"自测{'全过' if failures == 0 else f'{failures} 处失败'}"
-          f"：{len(SELF_TEST_CASES)} 组样本（绿 3 / 红 8）", file=out)
+          f"：{len(SELF_TEST_CASES)} 组样本（绿 3 / 红 8）+ active-only 4 组",
+          file=out)
     return 0 if failures == 0 else 1
 
 
@@ -201,12 +250,14 @@ def main(argv=None):
     ap.add_argument("paths", nargs="*", help="任务卡文件或目录（目录递归扫 .md）")
     ap.add_argument("--self-test", action="store_true",
                     help="临时样本自测，证明能绿也能红")
+    ap.add_argument("--active-only", action="store_true",
+                    help="只查未完成卡（frontmatter status 非 done/cancelled）")
     args = ap.parse_args(argv)
     if args.self_test:
         return self_test()
     if not args.paths:
         ap.error("至少给一个任务卡文件/目录，或用 --self-test")
-    return run(args.paths)
+    return run(args.paths, active_only=args.active_only)
 
 
 if __name__ == "__main__":
