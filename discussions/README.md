@@ -16,7 +16,7 @@
 
 ## 2026-12-16 复利与需求五步
 
-- [2026-12-16-compounding.md](2026-12-16-compounding.md) — 复利原则：一次性努力须沉淀成门禁/模板/规矩（constitution C-11）。状态：已落地。
+- [2026-12-16-compounding.md](2026-12-16-compounding.md) — 复利原则：一次性努力须沉淀成门禁/模板/规矩（constitution C-11）。
 - [2026-12-16-requirement-ontology.md](2026-12-16-requirement-ontology.md) — 需求阶段消歧五步方法论，产出结构化需求单。状态：待验证（逆向试跑部分验证，待真实功能变更前瞻试跑）。
 - [2026-12-16-requirement-sheet-trial.md](2026-12-16-requirement-sheet-trial.md) — 需求单模板逆向试跑记录（情形矩阵 vs 评测期望一致率 100%）。状态：待验证（同上）。
 
@@ -40,3 +40,7 @@
 ## 2026-12-25 派活效率
 
 - [2026-12-25-dispatch-efficiency.md](2026-12-25-dispatch-efficiency.md) — 派活效率实证复盘：可并行三项串行推进约 3 小时、整套打包 2.5 小时无 PR 且静默近半小时；根因打包过大/串行过多/阶段汇报太少。状态：已落地（规矩入 [playbook/dispatch-efficiency.md](../playbook/dispatch-efficiency.md) + 任务卡三字段），🟡 未验证，20/40 分钟阈值待数据校准。
+
+## 2026-12-27 多 Agent 派活地址与认领
+
+- [2026-12-27-agent-dispatch-address-claim.md](2026-12-27-agent-dispatch-address-claim.md) — 脱敏实证：按角色/模型猜地址导致两个任务约 40 分钟未认领，修正后约 1 分钟认领；派发入口增加注册表校验。结论已进 [../playbook/dispatch-efficiency.md](../playbook/dispatch-efficiency.md)，5/20 分钟阈值待验证。
