@@ -99,9 +99,9 @@ repo/
 - [评测集设计指南](eval-design-guide.md) ✅ 情形覆盖、误放行优先、防假绿；60 条已合并并接真实判定引擎（T-146，PR #22），误放行 0%、召回/引用 100%；扩到 100 条未验证；含模型升级回归门禁规矩 🟡 未验证（换模型/改 Prompt/改检索参数触发全量回归+Shadow，2026-12-23 入规矩，待首次真实触发实测）
 - [AI 一审检查清单](ai-review-checklist.md) ⬜ 越界/规格/测试真伪/安全，含审查 agent 提示词骨架；影子层规矩与试点（只建议不裁决、20 PR 只记录）见 [discussions/2026-12-18-ai-review-shadow.md](../discussions/2026-12-18-ai-review-shadow.md)，本清单为影子层试点输入之一，试点出数后回填两处状态
 - [CI 门禁 workflow 示例](workflows/ci-gates.yml) ✅ 已实跑：evals/gitleaks/dependency-allowlist/semgrep 四项均已绿（semgrep 70 项逐项分诊后 PR #23 合并，合并后 main 已核 CI #137 与 Gates #31 全绿，2026-12-16），Action 固定 SHA、gitleaks 权限已实跑修正；注意模板中 dependency-allowlist job 为占位 echo，落地须替换为真实比对脚本，见 [discussions/2026-12-15-semgrep-gate-lesson.md](../discussions/2026-12-15-semgrep-gate-lesson.md)；后加的 `context-budget` 警告 job 🟡 本地自测与 YAML 解析通过；本仓自检 CI（`.github/workflows/self-check.yml`，断链+上下文预算+双向自测）已于 2026-12-20 首跑绿（Actions run success），样本项目侧警告 job 定标前不阻断（continue-on-error），定标验证后才升硬门禁
+- [交付面规矩](delivery-surface.md) 🟡 2026-12-27 批准：R-IA1 菜单按用户任务组织、R-DEL1 流程页真跑验收、R-DEL2 部署 smoke 对账（收编前端交付复利）、R-DEL3 入口真实性含空壳页款；单项目复盘升华、未跨项目验证，度量三数回填不达预期即撤
 - [落地节奏与检查清单](rollout-checklist.md) ⬜ 未验证（节奏为推断，落地后回填）
 - [政务/企业强约束护栏](guardrails.md) 🟡 可选叠加层，非通用核心；官方依据已逐条核实（2026-12-15），未落地实跑
 - [上下文工程指南](context-engineering.md) ⬜ 第六洞：五条规矩+常驻文件骨架+轻门禁说明；脚本 [tools/context-budget-check.py](tools/context-budget-check.py) 🟡 本地自测红/绿双向通过（含 --json 可解析与退出码、带理由豁免降 WARN、空理由不豁免、预算/自动生成标记不豁免），已入本仓自检 CI 实跑绿（2026-12-20），语义收益与预算数值待样本仓 A/B
-- [派活效率规矩](dispatch-efficiency.md) 🟡 未验证：单切片以一个 PR 为限超量必拆、能并行不许串行、任务卡必填预计时长/并行组/汇报节点、静默超 20 分钟查状态超 40 分钟改派或拆小、每合并一个 PR 即阶段汇报；源于 2026-12-25 一次实证（[复盘](../discussions/2026-12-25-dispatch-efficiency.md)），20/40 分钟阈值暂定待后续数据校准，非已验证定论
 - [Markdown 断链检查工具](tools/link-check.py) 🟡 零依赖，扫 .md 相对链接（忽略外链/纯锚点/代码示例，断链逐条报文件:行号）；本地自测红/绿双向通过、全仓扫描无断链，未入 CI 实跑
 - [本体触发评估检查工具](tools/ontology-trigger-check.py) 🟡 零依赖，硬门禁查任务卡「本体触发评估」声明（C-13：走五步附需求单链接/不走写理由/豁免写理由+到期回收，缺声明、占位符未填、豁免过期判红）；本地自测 11 组样本红/绿双向通过，未入 CI 实跑（待补 self-check 一行）
