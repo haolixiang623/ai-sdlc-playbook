@@ -44,3 +44,7 @@
 ## 2026-12-28 周挖掘借鉴判断
 
 - [2026-12-28-weekly-mining-draft.md](2026-12-28-weekly-mining-draft.md) — 周报三项目冷判断：garak 借探针子集试点（对抗评测外部基线）、reverse-api-engineer 借存量对接方法+合规清单工具观察、agentic-awesome-skills 借目录/检索/计划预览形态不借数量。状态：待 Theo 审核，未入 playbook。
+
+## 2026-12-28 派单验收证据
+
+- [2026-12-28-acceptance-evidence-draft.md](2026-12-28-acceptance-evidence-draft.md) — 派单必填验收证据类型草案：编码认合并 commit/文档认落仓路径/评审认结论回写/部署认现网冒烟/调研认来源链接，口头 done 不认；含模板字段、机检两档、假证据识别与小任务豁免。状态：待 Theo 审核，未入 playbook。
