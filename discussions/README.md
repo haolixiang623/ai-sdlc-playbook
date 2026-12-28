@@ -40,3 +40,7 @@
 ## 2026-12-27 交付面经验升华评估
 
 - [2026-12-27-frontend-delivery-lessons-draft.md](2026-12-27-frontend-delivery-lessons-draft.md) — 单项目通用化改版 7 条经验升华评估：升华 5（菜单按用户任务/流程页真跑验收/部署 smoke 对账/入口真实性含空壳页）、观察 1（黑话黑名单扫描试点）、不升华 1（已有「别大爆炸」覆盖）。状态：已批准落地（2026-12-27，四条入 playbook 交付面节 🟡，未跨项目验证）。
+
+## 2026-12-28 周挖掘借鉴判断
+
+- [2026-12-28-weekly-mining-draft.md](2026-12-28-weekly-mining-draft.md) — 周报三项目冷判断：garak 借探针子集试点（对抗评测外部基线）、reverse-api-engineer 借存量对接方法+合规清单工具观察、agentic-awesome-skills 借目录/检索/计划预览形态不借数量。状态：待 Theo 审核，未入 playbook。
