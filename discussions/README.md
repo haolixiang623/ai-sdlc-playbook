@@ -56,3 +56,7 @@
 ## 2026-12-29 外部最佳实践对照
 
 - [2026-12-29-claude-code-best-practices-draft.md](2026-12-29-claude-code-best-practices-draft.md) — Claude Code 团队新版最佳实践（官方博客经转述、未核原文）11 条逐条对照：已覆盖 6、真缺口 4（deny 清单化/verify 执行件/交付前强制自检时序/常驻指令存量审计）、不借 1；四缺口各给最小试点与证伪条件。状态：待 Theo 审核，未入 playbook。
+
+## 2026-12-30 旅程逐页核验
+
+- [2026-12-30-journey-verification-draft.md](2026-12-30-journey-verification-draft.md) — 多角色旅程逐页核验草案（参议院第 5 案 D6-A）：假绿反模式（路由 200 但旅程断链）→ L0 存活/L1 语义机审/L2 轻量真机分层漏斗 → 通用矩阵与门禁 Schema（9 字段矩阵、路由反向对账、反 200 假绿断言契约、异常态与偏离备案、证据目录与敏感扫描）→ 防形式主义护栏 → 试点数据槽位空表 → 止损退出与入正文四件准入。状态：待实证，未入 playbook 正文。
