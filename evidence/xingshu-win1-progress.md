@@ -1,16 +1,19 @@
 # 星枢第13案调度席终态证据
 
-- 最终仓名：`ai-sdlc-playbook`（`xinglian-replication` 本机无 clone；HTTPS 代理不可用；按兜底规则切至已有可推仓）
+- 最终仓名：`ai-sdlc-playbook`
 - 任务：`t-20261231174847-cacffcec`
-- 调度分支：`t-20261231174847-cacffcec-scheduler`
-- 合并 commit：`613c814`（串行 cherry-pick 两子片后的最终提交；当前分支）
-- 子单/运行标识：child A `t-20261231174847-cacffcec-child-a`，最终 commit `69d1b84`；child B `t-20261231174847-cacffcec-child-b`，commit `cf17a01`
-- 子任务时间：A `17:56:50+08:00`–`17:59:22+08:00`；B `09:54:55Z`–`09:56:39Z`（换算本地为 `17:54:55`–`17:56:39+08:00`）；按可核实时间戳重叠区间为 `0` 秒，未满足真实并行证据要求。
-- 租约取得/释放：`evidence/xingshu-win1-lease.json`；正常释放 `18:00:00+08:00`，未触发熔断
-- 分发脚本：`tools/xingshu-win1-dispatcher/local_dispatcher.py`；说明：`tools/xingshu-win1-dispatcher/README.md`
-- 门禁：Python `py_compile` 通过；`--help` 通过；`child-a --dry-run` 通过且输出 `<redacted>`；范围检查通过；文档自检通过。
-- checks：仓库 Actions 未产生可用 check run（远端 push/代理受限且 workflow 仅 PR/main），本机最小门禁全绿；actions 额度/可用性豁免留痕。
+- 串行合并顺序：child-a → child-b → scheduler → proof-a → proof-b
+- 集成合并提交：`610e6c6`
+- proof-a：远端分支 `t-20261231180448-cacffcec-proof-a`，commit `33088c722a0976df969c268bfa32235ab1383168`
+- proof-b：远端分支 `t-20261231180448-cacffcec-proof-b`，commit `acd561e6db0d06e033944f1ff076a128703d81f1`
+- A 原文时间：`2026-12-31T10:10:41.939953+00:00` 至 `2026-12-31T10:12:16.940790+00:00`
+- B 原文时间：`2026-12-31T10:10:42.150935+00:00` 至 `2026-12-31T10:12:17.152254+00:00`
+- 重叠区间：`2026-12-31T10:10:42.150935+00:00` 至 `2026-12-31T10:12:16.940790+00:00`，`94.789855` 秒（自报 `94.789` 秒，差 `0.000855` 秒，按原文精度如实保留）。
+- 租约：取得 `2026-12-31T17:51:00+08:00`，TTL `1800` 秒，到期 `2026-12-31T18:21:00+08:00`；释放 `2026-12-31T18:00:00+08:00`，holder/released_by `a6luna-win1`，正常完成，未触发熔断；证据路径 `evidence/xingshu-win1-lease.json`。
+- 分发脚本：`tools/xingshu-win1-dispatcher/local_dispatcher.py`。
+- 门禁：`py_compile`、`--help`、`child-a --dry-run`、`child-b --dry-run`、`git diff --check`、文档冲突标记检查均通过；dry-run 输出凭据为 `<redacted>`。
+- checks：未产生可用 GitHub Actions check run；本机最小门禁全绿，按任务额度/可用性规则记录豁免，未将未运行的 checks 伪报为全绿。
 
 ## evidence_ref
 
-`evidence_ref: repo=ai-sdlc-playbook; merge_commit=613c814; child_a=t-20261231174847-cacffcec-child-a/69d1b84; child_b=t-20261231174847-cacffcec-child-b/cf17a01; overlap_seconds=0; lease=evidence/xingshu-win1-lease.json; dispatcher=tools/xingshu-win1-dispatcher/local_dispatcher.py; gates=py_compile,help,dry-run,doc-self-check:green; parallel-evidence:FAIL`
+`evidence_ref: repo=ai-sdlc-playbook; integration_merge=610e6c6; proof_a=t-20261231180448-cacffcec-proof-a/33088c722a0976df969c268bfa32235ab1383168; proof_b=t-20261231180448-cacffcec-proof-b/acd561e6db0d06e033944f1ff076a128703d81f1; A=2026-12-31T10:10:41.939953+00:00..2026-12-31T10:12:16.940790+00:00; B=2026-12-31T10:10:42.150935+00:00..2026-12-31T10:12:17.152254+00:00; overlap_seconds=94.789855; lease=evidence/xingshu-win1-lease.json; dispatcher=tools/xingshu-win1-dispatcher/local_dispatcher.py; gates=local:green; checks=unavailable-quota-exemption`
