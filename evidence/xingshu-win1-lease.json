@@ -4,7 +4,11 @@
   "expires_at": "2026-12-31T18:21:00+08:00",
   "ttl_seconds": 1800,
   "task_id": "t-20261231174847-cacffcec",
-  "status": "active",
-  "release": null,
-  "circuit_breaker": "not-triggered"
+  "status": "released",
+  "release": {
+    "released_at": "2026-12-31T18:00:00+08:00",
+    "released_by": "a6luna-win1",
+    "reason": "normal-completion",
+    "circuit_breaker": "not-triggered"
+  }
 }
