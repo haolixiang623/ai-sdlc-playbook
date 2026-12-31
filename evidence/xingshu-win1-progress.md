@@ -5,7 +5,7 @@
 - 调度分支：`t-20261231174847-cacffcec-scheduler`
 - 合并 commit：`613c814`（串行 cherry-pick 两子片后的最终提交；当前分支）
 - 子单/运行标识：child A `t-20261231174847-cacffcec-child-a`，最终 commit `69d1b84`；child B `t-20261231174847-cacffcec-child-b`，commit `cf17a01`
-- 子任务时间：A `17:56:50+08:00`–`17:59:22+08:00`；B `17:57:18+08:00`–`17:56:39Z`（文档记录为 UTC，换算本地为 `17:54:55`–`17:56:39+08:00`）；可核实重叠区间约 `89` 秒（按文档记录的实际工作窗口）
+- 子任务时间：A `17:56:50+08:00`–`17:59:22+08:00`；B `09:54:55Z`–`09:56:39Z`（换算本地为 `17:54:55`–`17:56:39+08:00`）；按可核实时间戳重叠区间为 `0` 秒，未满足真实并行证据要求。
 - 租约取得/释放：`evidence/xingshu-win1-lease.json`；正常释放 `18:00:00+08:00`，未触发熔断
 - 分发脚本：`tools/xingshu-win1-dispatcher/local_dispatcher.py`；说明：`tools/xingshu-win1-dispatcher/README.md`
 - 门禁：Python `py_compile` 通过；`--help` 通过；`child-a --dry-run` 通过且输出 `<redacted>`；范围检查通过；文档自检通过。
@@ -13,4 +13,4 @@
 
 ## evidence_ref
 
-`evidence_ref: repo=ai-sdlc-playbook; merge_commit=613c814; child_a=t-20261231174847-cacffcec-child-a/69d1b84; child_b=t-20261231174847-cacffcec-child-b/cf17a01; overlap_seconds=89; lease=evidence/xingshu-win1-lease.json; dispatcher=tools/xingshu-win1-dispatcher/local_dispatcher.py; gates=py_compile,help,dry-run,doc-self-check:green`
+`evidence_ref: repo=ai-sdlc-playbook; merge_commit=613c814; child_a=t-20261231174847-cacffcec-child-a/69d1b84; child_b=t-20261231174847-cacffcec-child-b/cf17a01; overlap_seconds=0; lease=evidence/xingshu-win1-lease.json; dispatcher=tools/xingshu-win1-dispatcher/local_dispatcher.py; gates=py_compile,help,dry-run,doc-self-check:green; parallel-evidence:FAIL`
