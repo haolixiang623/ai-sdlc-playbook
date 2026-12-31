@@ -1,0 +1,10 @@
+{
+  "holder": "a6luna-win1",
+  "acquired_at": "2026-12-31T17:51:00+08:00",
+  "expires_at": "2026-12-31T18:21:00+08:00",
+  "ttl_seconds": 1800,
+  "task_id": "t-20261231174847-cacffcec",
+  "status": "active",
+  "release": null,
+  "circuit_breaker": "not-triggered"
+}
