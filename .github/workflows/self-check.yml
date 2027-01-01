@@ -31,3 +31,5 @@ jobs:
           playbook/templates/constitution.md
       - name: 本体触发评估自测（合规绿、违规红）
         run: python3 playbook/tools/ontology-trigger-check.py --self-test
+      - name: Case 53 自动建单与冻结闸自测
+        run: python3 playbook/tools/case53_gate.py --self-test
