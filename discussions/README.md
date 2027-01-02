@@ -68,3 +68,7 @@
 ## 2027-01-02 Harness 效率报告对照
 
 - [2027-01-02-minimax-code-harness-draft.md](2027-01-02-minimax-code-harness-draft.md) — MiniMax Code 技术报告（厂商自述、数字不作依据）逐项对照：已覆盖 3（效率定义/三层框架/注意力税）、真缺口 4（派活模板前缀冻结/目录驻留记账/回写指针化+语义 diff/证伪路线字段）、头条数字不作依据；四缺口各给最小试点与证伪条件。状态：待 Theo 审核，未入 playbook。
+
+## 2027-01-02 pstack 工程套件对照
+
+- [2027-01-02-pstack-draft.md](2027-01-02-pstack-draft.md) — pstack（cursor/plugins 仓一手已核、作者自述非实证）逐项对照：已覆盖 7（主管分工/经验封装形态/斩断滚雪球/模型分工等）、真缺口 7（playbook 路由/arena 竞选嫁接/interrogate 实证过滤/pause-pickup 模板/技能变更盲测/原则按需索引/验收视频载体，后两者弱）、不借 60 技能整库引入；各缺口给最小试点与证伪条件。状态：待 Theo 审核，未入 playbook。
