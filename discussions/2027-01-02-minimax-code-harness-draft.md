@@ -1,8 +1,10 @@
 # MiniMax Code Harness 效率报告对照草案（待 Theo 审核）
 
-状态：待 Theo 审核，未入 playbook，不引入工具、不改规范。来源口径：小天fotos
-视频解读 MiniMax Code 技术报告《Harness Engineering for Agent Efficiency》
-（2026-12-08 入开源仓）。**厂商自述、非独立实证**：题目自选、对手用默认配置、
+状态：四真缺口已按建议并入试点（2027-01-02 Theo 拍板：前缀冻结+回写指针化
+并入验收证据 20 单、目录驻留记账并入常驻审计、证伪路线字段随交接包），
+未入 playbook 正文，试点实证后再议。来源口径：小天fotos 视频解读 MiniMax Code
+技术报告《Harness Engineering for Agent Efficiency》（arXiv:2612.13801，
+2026-12-08，原文已回查、机制名一致）。**厂商自述、非独立实证**：题目自选、对手用默认配置、
 模型为自家 M4 checkpoint；下文数字（八 harness 230 题前六名分数差 1.31 分、
 单任务 token 差 2.3–2.8 倍、自家原始 token 少 57.1%、缓存重读占账单
 94.5–97.7%、各机制降幅）均为厂商实验口径，只作机制线索、不作采纳依据。
