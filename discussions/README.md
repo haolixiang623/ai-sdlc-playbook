@@ -64,3 +64,7 @@
 ## 2027-01-01 共享 Agent 团队对照
 
 - [2027-01-01-multica-orca-draft.md](2027-01-01-multica-orca-draft.md) — Multica + Orca「全员共享 AI 研发团队」（微信文章经转述、未核原文）逐项对照：已覆盖 4（共享池/本地工作台/Squad 队长/需求三级）、真缺口 3（交接限轮补熔断盲区/交接包字段合并现有字段/五指标增补三数）、效率演算数字不作依据；三缺口各给最小试点与证伪条件。状态：待 Theo 审核，未入 playbook。
+
+## 2027-01-02 第35案环境治本
+
+- [2027-01-02-case35-evidence-root-cause.md](2027-01-02-case35-evidence-root-cause.md) — `BLOCKED:evidence` 根因核验：Git SSH fetch/ls-remote 正常，GitHub CLI API 403，原交付未在 main；`gh_degraded=true`，`waiver_type=none`。状态：BLOCKED，等待具备 PR/checks 读取权限的授权通道。
