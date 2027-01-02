@@ -1,6 +1,9 @@
 # pstack 工程套件对照草案（待 Theo 审核）
 
-状态：待 Theo 审核，未入 playbook，不引入代码、不改规范。来源口径：一手已核
+状态：七真缺口已按建议并入试点（2027-01-02 Theo 拍板：路由表+实证过滤并入
+验收证据 20 单先行、arena 限 L3 试 3 单严控成本记账、pause/pickup 随交接包、
+技能盲测后排、原则索引与验收视频只记账），未入 playbook 正文，实证后再议。
+来源口径：一手已核
 cursor/plugins 仓 `pstack/`（MIT，作者 Lauren Tan/poteto；skills 目录实数 60，
 poteto-mode 含 22 套 playbook，另有 24 条 principle-* 原则技能）。
 **作者自述、非独立实证**：作者履历（Meta/Netflix/Cursor、React Compiler
